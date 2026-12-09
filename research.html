@@ -25,9 +25,15 @@
       <h2>Working papers</h2>
 
       <article class="research-item">
+        <h3>Political Repression and the Production of News: Evidence from Russia’s Foreign-Agent Designations</h3>
+        <p class="research-meta">November 2026, Working Paper | <a href="#repression-abstract">Abstract</a><span hidden data-pdf-link="Zvereva_Political_Repression_and_News_2026.pdf"> | <a href="Zvereva_Political_Repression_and_News_2026.pdf" target="_blank" rel="noopener">PDF</a></span></p>
+        <p class="abstract" id="repression-abstract"><strong>Abstract:</strong> How does political repression shape the production of news? Governments can alter the incentives of media outlets without directly prohibiting publication, but the outlets they target may already be changing what they report. I study this problem using Russia’s foreign-agent designations and 8,268,901 Telegram posts from 139 media outlets. Before designation, outlets that later become foreign agents devote substantially larger shares of their coverage to politics and explicit criticism than other outlets. A higher recent level of criticism is also associated with higher odds of designation. In the first 14 full weeks after designation, the share of political posts is 2.1–2.7 percentage points above predicted levels in the absence of designation. Differences in the use of cautious language, my primary outcome, are small and imprecise. For 44 outlets, extending pre-designation trends in the difference between observed and predicted political shares yields almost exactly the average gap observed after designation. These findings highlight the importance of distinguishing how governments choose which media outlets to target from how those outlets respond to political pressure. Both processes matter for understanding the supply of political information.</p>
+      </article>
+
+      <article class="research-item">
         <h3>The Effects of Acquisitions by Digital Platforms on Innovation</h3>
-        <p class="research-meta">July 2025, Working Paper | <a href="#platforms-abstract">Abstract</a> | <a href="platforms_FULL_project_updated.pdf" target="_blank" rel="noopener">PDF</a></p>
-        <p class="abstract" id="platforms-abstract"><strong>Abstract:</strong> This study examines the effects of acquisitions by digital platforms on innovation activity. Using the number of patents granted to a company as a proxy for innovation, I study acquisitions by digital platforms of firms operating in the Russian market, including startups. I estimate dynamic effects using the Dynamic Difference-in-Differences approach of Imai, Kim, and Wang (2023). The results show a short-term negative effect of digital-platform acquisitions on innovation two months after the transaction, while no such effect is observed for startup acquisitions. Acquisitions by digital ecosystems have a positive effect after eleven months, whereas acquisitions by other digital platforms show a short-term positive effect.</p>
+        <p class="research-meta">July 2025, Working Paper | <a href="#platforms-abstract">Abstract</a> | <a href="platforms_FULL_project_updated.pdf" data-replacement-pdf="Zvereva_Digital_Platform_Acquisitions_and_Innovation_2025.pdf" target="_blank" rel="noopener">PDF</a></p>
+        <p class="abstract" id="platforms-abstract"><strong>Abstract:</strong> The study examines the effects of acquisitions by digital platforms on innovation activity. As a proxy for innovation, the number of patents granted to a company is used, reflecting the processes of registration and development of patented technologies. The analysis covers acquisitions by digital platforms of companies operating in the Russian market, including startups. Causal effects of acquisitions on innovation activity are further evaluated using the Dynamic DiD model [Imai et al., 2023]. The results reveal an inverted U-shaped relationship between the average age of patents in an industry and innovation activity. The study finds a short-term negative effect of digital platform acquisitions on innovation two months after the transaction, while no such effect is observed for acquisitions of startups. At the same time, acquisitions by digital ecosystems have a positive impact after 11 months, whereas acquisitions by digital platforms excluding digital ecosystems show a short-term positive effect. The paper also discusses potential mechanisms underlying these effects.</p>
       </article>
 
       <h2>Other research</h2>
@@ -40,12 +46,6 @@
       </article>
 
       <h2>Research in progress</h2>
-
-      <article class="research-item">
-        <h3>Foreign-Agent Designations and Political Speech in Russia</h3>
-        <p class="research-meta">Independent research project</p>
-        <p class="abstract"><strong>Abstract:</strong> This project studies how highly visible political repression changes the public positions of targeted individuals and organizations. Using Russia's foreign-agent designations and online speech, I examine whether stigmatizing legal labels deter dissent or instead generate countervailing effects through visibility, recognition, and credibility among regime opponents.</p>
-      </article>
 
       <article class="research-item">
         <h3>Missing Markets and the Boundaries of the Firm</h3>
@@ -92,5 +92,22 @@
   <footer class="footer">
     <div class="site-shell"><span>© Valentina Zvereva</span></div>
   </footer>
+  <script>
+    // Keep existing links working until the replacement PDF files have been uploaded.
+    async function pdfAvailable(path) {
+      try {
+        const response = await fetch(path, { method: 'HEAD', cache: 'no-store' });
+        return response.ok && (response.headers.get('content-type') || '').toLowerCase().includes('application/pdf');
+      } catch {
+        return false;
+      }
+    }
+    document.querySelectorAll('[data-pdf-link]').forEach(async (element) => {
+      if (await pdfAvailable(element.dataset.pdfLink)) element.hidden = false;
+    });
+    document.querySelectorAll('[data-replacement-pdf]').forEach(async (link) => {
+      if (await pdfAvailable(link.dataset.replacementPdf)) link.href = link.dataset.replacementPdf;
+    });
+  </script>
 </body>
 </html>
