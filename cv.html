@@ -23,9 +23,11 @@
       <h1>Curriculum Vitae</h1>
       <p class="cv-intro">Valentina Zvereva · Predoctoral Research Professional, University of Chicago Booth School of Business</p>
 
+      <p class="research-links" hidden data-pdf-link="Valentina_Zvereva_CV.pdf"><a href="Valentina_Zvereva_CV.pdf" target="_blank" rel="noopener">View / Download CV (PDF)</a></p>
+
       <section class="cv-section">
         <h2>Research interests</h2>
-        <p>Industrial Organization, Political Economy, Applied Microeconomics, Labor and Organizations, Applied Econometrics.</p>
+        <p>Industrial Organization, Applied Microeconomics, Political Economy, Econometrics, Causal Inference.</p>
       </section>
 
       <section class="cv-section">
@@ -52,7 +54,7 @@
         <h2>Education</h2>
         <div class="cv-row">
           <div class="cv-date"></div>
-          <p><strong>Lomonosov Moscow State University</strong><br />Faculty of Economics · GPA: 5.0/5.0</p>
+          <p><strong>Lomonosov Moscow State University</strong><br />Faculty of Economics · B.Sc. in Economics</p>
         </div>
         <div class="cv-row">
           <div class="cv-date"></div>
@@ -66,7 +68,8 @@
 
       <section class="cv-section">
         <h2>Selected research</h2>
-        <p><strong>Foreign-Agent Designations and Political Speech in Russia.</strong> Political repression, online speech, and behavioral responses.</p>
+        <p><strong>Political Repression and the Production of News: Evidence from Russia’s Foreign-Agent Designations.</strong> Working paper, November 2026.</p>
+        <p><strong>The Effects of Acquisitions by Digital Platforms on Innovation.</strong> Working paper, July 2025.</p>
         <p><strong>Missing Markets and the Boundaries of the Firm.</strong> Firm scope, outsourcing, contracting frictions, and market thickness.</p>
         <p><strong>Talent Discovery and Hiring Practices.</strong> Employer learning, screening, hiring regimes, and worker careers.</p>
       </section>
@@ -76,12 +79,28 @@
         <p>Python, R, Stata, MATLAB, LaTeX; causal inference, data construction, text analysis, simulation, and reproducible research workflows.</p>
       </section>
 
-      <p class="small-note">For the final site, this page can be replaced by or linked directly to your PDF CV.</p>
     </div>
   </main>
 
   <footer class="footer">
     <div class="site-shell"><span>© Valentina Zvereva</span></div>
   </footer>
+  <script>
+    // Keep existing links working until the replacement PDF files have been uploaded.
+    async function pdfAvailable(path) {
+      try {
+        const response = await fetch(path, { method: 'HEAD', cache: 'no-store' });
+        return response.ok && (response.headers.get('content-type') || '').toLowerCase().includes('application/pdf');
+      } catch {
+        return false;
+      }
+    }
+    document.querySelectorAll('[data-pdf-link]').forEach(async (element) => {
+      if (await pdfAvailable(element.dataset.pdfLink)) element.hidden = false;
+    });
+    document.querySelectorAll('[data-replacement-pdf]').forEach(async (link) => {
+      if (await pdfAvailable(link.dataset.replacementPdf)) link.href = link.dataset.replacementPdf;
+    });
+  </script>
 </body>
 </html>
